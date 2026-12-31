@@ -12,7 +12,19 @@ h1 em { font-style:normal; background:linear-gradient(90deg,#a99cff,#5eead4); -w
 input:not([type=file]):not([type=checkbox]), select { background:#0e1120; color:var(--text); border:1px solid var(--line); border-radius:10px; padding:10px; font:inherit; }
 .wide { grid-column:1/-1; width:100%; }
 .block { margin-top:16px; }
-#account { margin-bottom:20px; } #auth { display:flex; flex-wrap:wrap; gap:8px; }
+#account { display:flex; justify-content:flex-end; align-items:center; margin-bottom:20px; min-height:44px; }
+#user { display:flex; align-items:center; gap:10px; min-width:0; } #who { overflow:hidden; text-overflow:ellipsis; max-width:45vw; white-space:nowrap; }
+#avatar { width:34px; height:34px; flex:none; border-radius:50%; display:grid; place-items:center; background:var(--accent); font-weight:700; text-transform:uppercase; }
+dialog { width:min(380px, calc(100vw - 32px)); background:var(--panel); color:var(--text); border:1px solid var(--line); border-radius:18px; padding:28px; }
+dialog::backdrop { background:#000a; backdrop-filter:blur(4px); }
+dialog h2 { text-align:center; font-size:1.4rem; margin-bottom:18px; }
+#auth { display:block; } #auth > label { display:block; margin-bottom:12px; font-size:.9rem; }
+#auth > label input { display:block; width:100%; margin-top:4px; }
+.full { width:100%; } .x { position:absolute; top:10px; right:12px; background:none; padding:4px 10px; font-size:1.4rem; }
+.link { background:none; padding:0; color:#a99cff; }
+.row { display:flex; justify-content:space-between; font-size:.85rem; }
+.or { display:flex; align-items:center; gap:10px; color:var(--mute); } .or::before, .or::after { content:""; flex:1; border-top:1px solid var(--line); }
+.switch { text-align:center; margin-bottom:0; font-size:.9rem; } #authMsg { color:var(--partial); font-size:.9rem; min-height:1.3em; }
 .chip { display:inline-block; margin:3px; padding:3px 10px; border-radius:99px; border:1px solid var(--c); color:var(--c); font-size:.85rem; }
 #health { list-style:none; padding:0; margin:0; }
 .entry { display:grid; grid-template-columns:2fr auto auto 2fr auto; gap:8px; align-items:center; margin:8px 0; }

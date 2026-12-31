@@ -34,25 +34,73 @@ function start(db) {
     if (!data.length) $("saved").append(make("p", { textContent: "Nothing saved yet." }));
   }
 
-  db.auth.onAuthStateChange((_event, session) => {
+  // mode: "in" sign in, "up" create account, "forgot" send reset link, "new" set a new password
+  let mode = "in";
+  const note = (text) => ($("authMsg").textContent = text);
+  const TEXT = {
+    in: ["Welcome back", "Sign in"], up: ["Create your account", "Create account"],
+    forgot: ["Reset your password", "Send reset link"], new: ["Choose a new password", "Save password"],
+  };
+  function setMode(next) {
+    mode = next;
+    [$("authTitle").textContent, $("submit").textContent] = TEXT[mode];
+    const entering = mode === "in" || mode === "up";
+    const confirm = mode === "up" || mode === "new";
+    $("google").hidden = document.querySelector(".or").hidden = !entering;
+    $("emailRow").hidden = mode === "new";
+    $("email").required = mode !== "new";
+    $("passRow").hidden = mode === "forgot";
+    $("password").required = mode !== "forgot";
+    $("password").autocomplete = mode === "in" ? "current-password" : "new-password";
+    $("confirmRow").hidden = !confirm;
+    $("confirm").required = confirm;
+    $("forgot").hidden = mode !== "in";
+    $("ask").textContent = mode === "in" ? "New here?" : "Have an account?";
+    $("swap").textContent = mode === "in" ? "Create an account" : "Sign in";
+    note("");
+  }
+  const openModal = (next) => { $("auth").reset(); $("password").type = $("confirm").type = "password"; setMode(next); if (!$("modal").open) $("modal").showModal(); };
+
+  db.auth.onAuthStateChange((event, session) => {
     user = session?.user ?? null;
-    $("who").textContent = user ? `Signed in as ${user.email} ` : "Sign in to save results and track applications";
-    $("auth").hidden = !!user;
-    for (const id of ["signout", "save", "tracker"]) $(id).hidden = !user;
+    $("open").hidden = !!user;
+    for (const id of ["user", "save", "tracker"]) $(id).hidden = !user;
+    $("who").textContent = user?.email ?? "";
+    $("avatar").textContent = user?.email?.[0] ?? "";
+    if (event === "PASSWORD_RECOVERY") openModal("new");
+    else if (user && mode !== "new") $("modal").close();
     if (user) setTimeout(list); // Supabase advises no calls inside this callback
     else $("saved").replaceChildren();
   });
   $("account").hidden = false;
 
+  $("open").onclick = () => openModal("in");
+  $("close").onclick = () => $("modal").close();
+  $("swap").onclick = () => setMode(mode === "in" ? "up" : "in");
+  $("forgot").onclick = () => setMode("forgot");
+  $("show").onchange = () => ($("password").type = $("confirm").type = $("show").checked ? "text" : "password");
   $("auth").onsubmit = async (e) => {
     e.preventDefault();
-    const creds = { email: $("email").value, password: $("password").value };
-    const up = e.submitter.value === "up";
-    const res = await (up ? db.auth.signUp(creds) : db.auth.signInWithPassword(creds));
-    if (check(res)) say(up && !res.data.session ? "Check your email to confirm your account." : "");
+    const email = $("email").value, password = $("password").value;
+    if ((mode === "up" || mode === "new") && password !== $("confirm").value) return void note("Passwords do not match.");
+    $("submit").disabled = true;
+    note("");
+    const res = await {
+      in: () => db.auth.signInWithPassword({ email, password }),
+      up: () => db.auth.signUp({ email, password, options: { emailRedirectTo: location.origin } }),
+      forgot: () => db.auth.resetPasswordForEmail(email, { redirectTo: location.origin }),
+      new: () => db.auth.updateUser({ password }),
+    }[mode]();
+    $("submit").disabled = false;
+    if (res.error) note(res.error.message);
+    else if (mode === "up" && !res.data.session) note("Check your email to confirm your account.");
+    else if (mode === "forgot") note("If that email has an account, a reset link is on its way.");
+    else if (mode === "new") { setMode("in"); $("modal").close(); say("Password updated."); }
   };
-  $("google").onclick = async () =>
-    check(await db.auth.signInWithOAuth({ provider: "google", options: { redirectTo: location.origin } }));
+  $("google").onclick = async () => {
+    const { error } = await db.auth.signInWithOAuth({ provider: "google", options: { redirectTo: location.origin } });
+    if (error) note(error.message);
+  };
   $("signout").onclick = () => db.auth.signOut();
   $("save").onclick = async () => {
     const job = document.querySelector("[name=job_text]").value.trim().split("\n")[0].slice(0, 80);

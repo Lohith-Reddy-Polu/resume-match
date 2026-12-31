@@ -8,17 +8,25 @@
 </head>
 <body>
 <main>
-  <div id="account" class="panel" hidden>
-    <span id="who"></span>
-    <form id="auth">
-      <input id="email" type="email" placeholder="Email" required autocomplete="email">
-      <input id="password" type="password" placeholder="Password (6+ characters)" minlength="6" required autocomplete="current-password">
-      <button name="mode" value="in">Sign in</button>
-      <button name="mode" value="up" class="ghost">Sign up</button>
-      <button type="button" id="google" class="ghost">Continue with Google</button>
-    </form>
-    <button type="button" id="signout" class="ghost" hidden>Sign out</button>
+  <div id="account" hidden>
+    <button type="button" id="open" class="ghost">Sign in</button>
+    <div id="user" hidden><span id="avatar"></span><span id="who"></span><button type="button" id="signout" class="ghost">Sign out</button></div>
   </div>
+  <dialog id="modal" aria-labelledby="authTitle">
+    <button type="button" id="close" class="x" aria-label="Close">×</button>
+    <h2 id="authTitle">Welcome back</h2>
+    <button type="button" id="google" class="ghost full"><b>G</b> Continue with Google</button>
+    <p class="or">or</p>
+    <form id="auth">
+      <label id="emailRow">Email<input id="email" type="email" required autocomplete="email"></label>
+      <label id="passRow">Password<input id="password" type="password" minlength="6" required autocomplete="current-password"></label>
+      <label id="confirmRow" hidden>Confirm password<input id="confirm" type="password" minlength="6" autocomplete="new-password"></label>
+      <div class="row"><label><input type="checkbox" id="show"> Show password</label><button type="button" id="forgot" class="link">Forgot password?</button></div>
+      <p id="authMsg" role="alert"></p>
+      <button id="submit" class="full">Sign in</button>
+    </form>
+    <p class="switch"><span id="ask">New here?</span> <button type="button" id="swap" class="link">Create an account</button></p>
+  </dialog>
   <header>
     <span id="version" hidden></span>
     <h1>Does your resume <em>fit the job?</em></h1>
