@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reset your password | Resume match</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-mode="forgot">
+<main>
+  <div id="top"></div>
+  <section class="panel card-auth">
+    <h2>Reset your password</h2>
+    <form id="auth">
+      <label>Email<input id="email" type="email" required autocomplete="email"></label>
+      <p id="authMsg" role="alert"></p>
+      <button id="submit" class="full">Send reset link</button>
+    </form>
+    <p class="switch"><a href="/login.html">Back to sign in</a></p>
+  </section>
+</main>
+<script type="module" src="login.js"></script>
+</body>
+</html>

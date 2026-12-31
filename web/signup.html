@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Create your account | Resume match</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-mode="up">
+<main>
+  <div id="top"></div>
+  <section class="panel card-auth">
+    <h2>Create your account</h2>
+    <button type="button" id="google" class="ghost full"><b>G</b> Continue with Google</button>
+    <p class="or">or</p>
+    <form id="auth">
+      <label>Email<input id="email" type="email" required autocomplete="email"></label>
+      <label>Password<input id="password" data-secret type="password" minlength="6" required autocomplete="new-password"></label>
+      <label>Confirm password<input id="confirm" data-secret type="password" minlength="6" required autocomplete="new-password"></label>
+      <div class="row"><label><input type="checkbox" id="show"> Show password</label></div>
+      <p id="authMsg" role="alert"></p>
+      <button id="submit" class="full">Create account</button>
+    </form>
+    <p class="switch">Have an account? <a href="/login.html">Sign in</a></p>
+  </section>
+</main>
+<script type="module" src="login.js"></script>
+</body>
+</html>

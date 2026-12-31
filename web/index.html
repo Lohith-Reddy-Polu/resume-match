@@ -8,25 +8,7 @@
 </head>
 <body>
 <main>
-  <div id="account" hidden>
-    <button type="button" id="open" class="ghost">Sign in</button>
-    <div id="user" hidden><span id="avatar"></span><span id="who"></span><button type="button" id="signout" class="ghost">Sign out</button></div>
-  </div>
-  <dialog id="modal" aria-labelledby="authTitle">
-    <button type="button" id="close" class="x" aria-label="Close">×</button>
-    <h2 id="authTitle">Welcome back</h2>
-    <button type="button" id="google" class="ghost full"><b>G</b> Continue with Google</button>
-    <p class="or">or</p>
-    <form id="auth">
-      <label id="emailRow">Email<input id="email" type="email" required autocomplete="email"></label>
-      <label id="passRow">Password<input id="password" type="password" minlength="6" required autocomplete="current-password"></label>
-      <label id="confirmRow" hidden>Confirm password<input id="confirm" type="password" minlength="6" autocomplete="new-password"></label>
-      <div class="row"><label><input type="checkbox" id="show"> Show password</label><button type="button" id="forgot" class="link">Forgot password?</button></div>
-      <p id="authMsg" role="alert"></p>
-      <button id="submit" class="full">Sign in</button>
-    </form>
-    <p class="switch"><span id="ask">New here?</span> <button type="button" id="swap" class="link">Create an account</button></p>
-  </dialog>
+  <div id="top"></div>
   <header>
     <span id="version" hidden></span>
     <h1>Does your resume <em>fit the job?</em></h1>
@@ -76,12 +58,8 @@
     </nav>
     <div id="rows"></div>
   </section>
-  <section id="tracker" class="panel block" hidden>
-    <h2>Application tracker</h2>
-    <div id="saved"></div>
-  </section>
 </main>
 <script src="app.js"></script>
-<script type="module" src="account.js"></script>
+<script type="module" src="save.js"></script>
 </body>
 </html>

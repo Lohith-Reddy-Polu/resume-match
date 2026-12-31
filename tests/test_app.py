@@ -41,4 +41,6 @@ assert not checks.has("java", "javascript")
 github.evidence = lambda u: [("ml-repo", "python service")]
 r = client.post("/api/match", files={"resume": ("cv.txt", b"Led a small team well")}, data={"job_text": "Strong Python skills", "github_user": "someone"})
 assert r.json()["rows"][0]["github"]["repo"] == "ml-repo", r.text
+for page in ("login", "signup", "forgot", "reset", "tracker"):
+    assert client.get(f"/{page}.html").status_code == 200, page
 print("tests passed")

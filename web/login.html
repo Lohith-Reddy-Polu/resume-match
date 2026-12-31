@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Welcome back | Resume match</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-mode="in">
+<main>
+  <div id="top"></div>
+  <section class="panel card-auth">
+    <h2>Welcome back</h2>
+    <button type="button" id="google" class="ghost full"><b>G</b> Continue with Google</button>
+    <p class="or">or</p>
+    <form id="auth">
+      <label>Email<input id="email" type="email" required autocomplete="email"></label>
+      <label>Password<input id="password" data-secret type="password" minlength="6" required autocomplete="current-password"></label>
+      <div class="row"><label><input type="checkbox" id="show"> Show password</label><a href="/forgot.html">Forgot password?</a></div>
+      <p id="authMsg" role="alert"></p>
+      <button id="submit" class="full">Sign in</button>
+    </form>
+    <p class="switch">New here? <a href="/signup.html">Create an account</a></p>
+  </section>
+</main>
+<script type="module" src="login.js"></script>
+</body>
+</html>

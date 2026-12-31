@@ -45,6 +45,25 @@ function draw(level) {
   for (const b of $("tabs").children) b.classList.toggle("on", b.dataset.level === level);
 }
 
+function show(data) {
+  rows = data.rows;
+  const n = (l) => rows.filter((r) => r.level === l).length;
+  $("score").textContent = data.score;
+  $("ring").style.setProperty("--p", data.score);
+  $("verdict").textContent = data.score >= 70 ? "Strong match" : data.score >= 45 ? "Partial match" : "Big gaps";
+  $("counts").textContent = `${n("covered")} covered, ${n("partial")} partial, ${n("missing")} missing`;
+    last = data;
+    const chip = (text, level) => { const c = el("span", text); c.className = `chip ${level}`; return c; };
+    const k = data.keywords;
+    $("keywords").replaceChildren(...k.found.map((t) => chip(`✓ ${t}`, "covered")), ...k.missing.map((t) => chip(`✗ ${t}`, "missing")));
+    if (!k.found.length && !k.missing.length) $("keywords").append(el("p", "No known skill keywords in this job description."));
+    $("health").replaceChildren(...data.health.map((h) => el("li", `${h.ok ? "✅" : "⚠️"} ${h.name}${h.tip ? `: ${h.tip}` : ""}`)));
+    $("review").textContent = data.review ?? "";
+    $("review").hidden = !data.review;
+    $("result").hidden = false;
+    draw("all");
+}
+
 $("form").addEventListener("submit", async (e) => {
   e.preventDefault();
   const form = new FormData(e.target);
@@ -59,23 +78,10 @@ $("form").addEventListener("submit", async (e) => {
     const res = await fetch("/api/match", { method: "POST", body: form });
     const data = await res.json().catch(() => ({}));
     if (!res.ok) throw new Error(typeof data.detail === "string" ? data.detail : "The server failed. Try again.");
-    rows = data.rows;
-    const n = (l) => rows.filter((r) => r.level === l).length;
-    $("score").textContent = data.score;
-    $("ring").style.setProperty("--p", data.score);
-    $("verdict").textContent = data.score >= 70 ? "Strong match" : data.score >= 45 ? "Partial match" : "Big gaps";
-    $("counts").textContent = `${n("covered")} covered, ${n("partial")} partial, ${n("missing")} missing`;
-    last = data;
-    const chip = (text, level) => { const c = el("span", text); c.className = `chip ${level}`; return c; };
-    const k = data.keywords;
-    $("keywords").replaceChildren(...k.found.map((t) => chip(`✓ ${t}`, "covered")), ...k.missing.map((t) => chip(`✗ ${t}`, "missing")));
-    if (!k.found.length && !k.missing.length) $("keywords").append(el("p", "No known skill keywords in this job description."));
-    $("health").replaceChildren(...data.health.map((h) => el("li", `${h.ok ? "✅" : "⚠️"} ${h.name}${h.tip ? `: ${h.tip}` : ""}`)));
-    $("review").textContent = data.review ?? "";
-    $("review").hidden = !data.review;
-    $("result").hidden = false;
+    sessionStorage.setItem("result", JSON.stringify(data));
+    sessionStorage.setItem("title", String(form.get("job_text")).trim().split("\n")[0].slice(0, 80));
+    show(data);
     $("status").textContent = data.github_error ?? "";
-    draw("all");
   } catch (err) {
     $("status").textContent = err.message;
   } finally {
@@ -99,3 +105,6 @@ $("download").addEventListener("click", () => {
   link.click();
   URL.revokeObjectURL(link.href);
 });
+
+const kept = sessionStorage.getItem("result");
+if (kept) show(JSON.parse(kept));
