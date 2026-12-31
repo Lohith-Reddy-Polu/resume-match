@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resume match</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>Resume match</h1>
+  <p>See which job requirements your resume covers. Your text stays in your browser.</p>
+  <div class="inputs">
+    <label>Your resume<textarea id="resume" placeholder="Paste your resume"></textarea></label>
+    <label>Job description<textarea id="job" placeholder="Paste the requirements"></textarea></label>
+  </div>
+  <button id="go">Check match</button>
+  <p id="status" role="status"></p>
+  <div id="results"></div>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
