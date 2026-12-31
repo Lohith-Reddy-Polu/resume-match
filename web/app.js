@@ -1,7 +1,12 @@
 const $ = (id) => document.getElementById(id);
 let rows = [];
 
-fetch("/api/health").then((r) => r.json()).then((d) => ($("aiBox").hidden = !d.ai)).catch(() => {});
+const json = (url) => fetch(url, { cache: "no-store" }).then((r) => r.json());
+Promise.all([json("/api/health"), json("/version.json")]).then(([health, build]) => {
+  $("aiBox").hidden = !health.ai;
+  $("version").textContent = `v${build.version} (${health.commit}): ${build.news}`;
+  $("version").hidden = false;
+}).catch(() => {});
 
 for (const drop of document.querySelectorAll(".drop")) {
   const input = drop.querySelector("input"), name = drop.querySelector(".name"), hint = name.textContent;

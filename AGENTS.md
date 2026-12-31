@@ -13,5 +13,7 @@ Resume match: FastAPI backend, plain HTML/CSS/JS frontend, deployed on Render's 
 - Keep the server small: no PyTorch and no local LLM.
 - Run `python tests/test_app.py` before committing. Pushing to `main` deploys.
 
+- Every push must make a visible UI change and update `web/version.json` (version and a one-line note).
+
 ## Open work
 - Tune STRONG and PARTIAL on labelled resume/requirement pairs.

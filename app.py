@@ -1,4 +1,5 @@
 """Backend: serves the page and the /api/match endpoint. Nothing uploaded is saved or logged."""
+import os
 from pathlib import Path
 
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
@@ -22,7 +23,7 @@ def text_from(upload: UploadFile | None, pasted: str) -> str:
 
 @app.get("/api/health")
 def health():
-    return {"ok": True, "ai": reviewer.enabled()}
+    return {"ok": True, "ai": reviewer.enabled(), "commit": os.getenv("RENDER_GIT_COMMIT", "local")[:7]}
 
 
 @app.post("/api/match")
