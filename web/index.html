@@ -8,6 +8,17 @@
 </head>
 <body>
 <main>
+  <div id="account" class="panel" hidden>
+    <span id="who"></span>
+    <form id="auth">
+      <input id="email" type="email" placeholder="Email" required autocomplete="email">
+      <input id="password" type="password" placeholder="Password (6+ characters)" minlength="6" required autocomplete="current-password">
+      <button name="mode" value="in">Sign in</button>
+      <button name="mode" value="up" class="ghost">Sign up</button>
+      <button type="button" id="google" class="ghost">Continue with Google</button>
+    </form>
+    <button type="button" id="signout" class="ghost" hidden>Sign out</button>
+  </div>
   <header>
     <span id="version" hidden></span>
     <h1>Does your resume <em>fit the job?</em></h1>
@@ -29,6 +40,7 @@
         <span class="name">or drop a file</span>
       </label>
     </section>
+    <input class="panel wide" name="github_user" placeholder="GitHub username (optional): find proof of skills in your public repos">
     <label id="aiBox" class="note" hidden><input type="checkbox" name="ai" value="true"> Add a written AI review (sends your text to a model provider through Hugging Face)</label>
     <button id="go">Analyse match</button>
     <p class="note">Files are sent to the server for analysis and are not saved.</p>
@@ -41,8 +53,12 @@
         <h2 id="verdict"></h2>
         <p id="counts"></p>
         <button type="button" id="copy" class="ghost">Copy missing requirements</button>
+        <button type="button" id="download" class="ghost">Download report</button>
+        <button type="button" id="save" class="ghost" hidden>Save to tracker</button>
       </div>
     </div>
+    <div class="panel block"><h2>Skill keywords</h2><div id="keywords"></div></div>
+    <div class="panel block"><h2>Resume health</h2><ul id="health"></ul></div>
     <div id="review" class="panel" hidden></div>
     <nav id="tabs">
       <button data-level="all" class="on">All</button>
@@ -52,7 +68,12 @@
     </nav>
     <div id="rows"></div>
   </section>
+  <section id="tracker" class="panel block" hidden>
+    <h2>Application tracker</h2>
+    <div id="saved"></div>
+  </section>
 </main>
 <script src="app.js"></script>
+<script type="module" src="account.js"></script>
 </body>
 </html>

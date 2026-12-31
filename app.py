@@ -5,6 +5,8 @@ from pathlib import Path
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.staticfiles import StaticFiles
 
+import checks
+import github
 import pipeline
 import reviewer
 
@@ -23,15 +25,23 @@ def text_from(upload: UploadFile | None, pasted: str) -> str:
 
 @app.get("/api/health")
 def health():
-    return {"ok": True, "ai": reviewer.enabled(), "commit": os.getenv("RENDER_GIT_COMMIT", "local")[:7]}
+    return {"ok": True, "ai": reviewer.enabled(), "commit": os.getenv("RENDER_GIT_COMMIT", "local")[:7],
+            "supabase_url": os.getenv("SUPABASE_URL", ""), "supabase_key": os.getenv("SUPABASE_ANON_KEY", "")}
 
 
 @app.post("/api/match")
 def match(resume: UploadFile | None = File(None), job_file: UploadFile | None = File(None),
-          job_text: str = Form(""), ai: bool = Form(False)):
+          job_text: str = Form(""), ai: bool = Form(False), github_user: str = Form("")):
     try:
         cv, job = text_from(resume, ""), text_from(job_file, job_text)
         result = pipeline.match(cv, job)
+        result["keywords"] = checks.keywords(cv, job)
+        result["health"] = checks.health(cv)
+        if github_user.strip():
+            try:
+                pipeline.add_github(result, github.evidence(github_user.strip()))
+            except ValueError as exc:  # GitHub is a bonus, keep the match result
+                result["github_error"] = str(exc)
     except ValueError as exc:
         raise HTTPException(422, str(exc))
     if ai:

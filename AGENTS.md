@@ -3,7 +3,7 @@
 Resume match: FastAPI backend, plain HTML/CSS/JS frontend, deployed on Render's free plan.
 
 ## Layout
-- `app.py` routes; `pipeline.py` file reading and embedding match; `reviewer.py` LLM review
+- `app.py` routes; `pipeline.py` file reading and embedding match; `reviewer.py` LLM review; `checks.py` keyword and resume checks; `github.py` public repo evidence; `supabase.sql` tables and row security
 - `prompts/reviewer.md` the LLM's runtime instructions; `web/` frontend; `tests/`
 
 ## Rules

@@ -67,3 +67,15 @@ def match(resume: str, job: str) -> dict:
     points = {"covered": 1, "partial": 0.5, "missing": 0}
     score = round(100 * sum(points[r["level"]] for r in rows) / len(rows))
     return {"score": score, "rows": sorted(rows, key=lambda r: r["similarity"])}
+
+
+def add_github(result: dict, lines: list[tuple[str, str]]) -> None:
+    """For requirements the resume does not cover, point to a repo that might."""
+    gaps = [r for r in result["rows"] if r["level"] != "covered"]
+    if not gaps or not lines:
+        return
+    sims = embed([r["requirement"] for r in gaps]) @ embed([l for _, l in lines]).T
+    for i, row in enumerate(gaps):
+        j = int(sims[i].argmax())
+        if sims[i, j] >= PARTIAL:
+            row["github"] = {"repo": lines[j][0], "line": lines[j][1]}

@@ -35,4 +35,10 @@ assert r.json()["review"] == "VERDICT ok", r.text
 reviewer.DAILY_LIMIT = 1
 r = client.post("/api/match", files={"resume": ("cv.docx", buf.getvalue())}, data={**job, "ai": "true"})
 assert "limit" in r.json()["review"] and r.json()["score"] == 50
+import checks, github
+assert checks.keywords("I use Python", "Need Python, C++ and Java") == {"found": ["python"], "missing": ["java", "c++"]}
+assert not checks.has("java", "javascript")
+github.evidence = lambda u: [("ml-repo", "python service")]
+r = client.post("/api/match", files={"resume": ("cv.txt", b"Led a small team well")}, data={"job_text": "Strong Python skills", "github_user": "someone"})
+assert r.json()["rows"][0]["github"]["repo"] == "ml-repo", r.text
 print("tests passed")

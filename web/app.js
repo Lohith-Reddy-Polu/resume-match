@@ -1,5 +1,6 @@
 const $ = (id) => document.getElementById(id);
 let rows = [];
+let last = null; // latest result, also read by account.js
 
 const json = (url) => fetch(url, { cache: "no-store" }).then((r) => r.json());
 Promise.all([json("/api/health"), json("/version.json")]).then(([health, build]) => {
@@ -37,6 +38,7 @@ function draw(level) {
     const card = el("article", "");
     card.className = `card ${r.level}`;
     card.append(el("small", r.level), el("p", r.requirement), el("p", `Closest resume line: ${r.evidence}`));
+    if (r.github) card.append(el("p", `Possible proof on GitHub (${r.github.repo}): ${r.github.line}`));
     return card;
   }));
   if (!shown.length) $("rows").append(el("p", "Nothing in this group."));
@@ -63,10 +65,16 @@ $("form").addEventListener("submit", async (e) => {
     $("ring").style.setProperty("--p", data.score);
     $("verdict").textContent = data.score >= 70 ? "Strong match" : data.score >= 45 ? "Partial match" : "Big gaps";
     $("counts").textContent = `${n("covered")} covered, ${n("partial")} partial, ${n("missing")} missing`;
+    last = data;
+    const chip = (text, level) => { const c = el("span", text); c.className = `chip ${level}`; return c; };
+    const k = data.keywords;
+    $("keywords").replaceChildren(...k.found.map((t) => chip(`✓ ${t}`, "covered")), ...k.missing.map((t) => chip(`✗ ${t}`, "missing")));
+    if (!k.found.length && !k.missing.length) $("keywords").append(el("p", "No known skill keywords in this job description."));
+    $("health").replaceChildren(...data.health.map((h) => el("li", `${h.ok ? "✅" : "⚠️"} ${h.name}${h.tip ? `: ${h.tip}` : ""}`)));
     $("review").textContent = data.review ?? "";
     $("review").hidden = !data.review;
     $("result").hidden = false;
-    $("status").textContent = "";
+    $("status").textContent = data.github_error ?? "";
     draw("all");
   } catch (err) {
     $("status").textContent = err.message;
@@ -81,4 +89,13 @@ $("copy").addEventListener("click", async () => {
   const text = rows.filter((r) => r.level === "missing").map((r) => `- ${r.requirement}`).join("\n");
   await navigator.clipboard.writeText(text || "Nothing missing.");
   $("status").textContent = "Copied.";
+});
+
+$("download").addEventListener("click", () => {
+  const report = [`# Match score: ${last.score}/100`, ...rows.map((r) => `- [${r.level}] ${r.requirement}`),
+    `\nMissing keywords: ${last.keywords.missing.join(", ") || "none"}`, last.review ?? ""].join("\n");
+  const link = Object.assign(document.createElement("a"),
+    { href: URL.createObjectURL(new Blob([report], { type: "text/markdown" })), download: "resume-match.md" });
+  link.click();
+  URL.revokeObjectURL(link.href);
 });

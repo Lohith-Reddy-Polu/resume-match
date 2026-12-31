@@ -9,6 +9,14 @@ header { text-align:center; margin-bottom:28px; }
 h1 { font-size:clamp(2rem,5vw,3.2rem); line-height:1.1; margin:0 0 8px; }
 h1 em { font-style:normal; background:linear-gradient(90deg,#a99cff,#5eead4); -webkit-background-clip:text; color:transparent; }
 #version { display:inline-block; margin-bottom:14px; padding:4px 12px; border:1px solid var(--accent); border-radius:99px; background:#7c6cff22; font-size:.8rem; }
+input:not([type=file]):not([type=checkbox]), select { background:#0e1120; color:var(--text); border:1px solid var(--line); border-radius:10px; padding:10px; font:inherit; }
+.wide { grid-column:1/-1; width:100%; }
+.block { margin-top:16px; }
+#account { margin-bottom:20px; } #auth { display:flex; flex-wrap:wrap; gap:8px; }
+.chip { display:inline-block; margin:3px; padding:3px 10px; border-radius:99px; border:1px solid var(--c); color:var(--c); font-size:.85rem; }
+#health { list-style:none; padding:0; margin:0; }
+.entry { display:grid; grid-template-columns:2fr auto auto 2fr auto; gap:8px; align-items:center; margin:8px 0; }
+@media (max-width:640px) { .entry { grid-template-columns:1fr; } }
 h2 { font-size:1.05rem; margin:0 0 10px; }
 header p, .note, #counts { color:var(--mute); }
 form { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
