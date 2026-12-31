@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resume match</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Does your resume <em>fit the job?</em></h1>
+    <p>Drop your resume, add the job description, and see what is covered and what is missing.</p>
+  </header>
+  <form id="form">
+    <section class="panel">
+      <h2>1. Resume</h2>
+      <label class="drop" id="resumeDrop">
+        <input type="file" name="resume" accept=".pdf,.docx,.txt,.md">
+        <span class="name">Drop a PDF, DOCX or TXT here, or click to browse</span>
+      </label>
+    </section>
+    <section class="panel">
+      <h2>2. Job description</h2>
+      <textarea name="job_text" placeholder="Paste the requirements"></textarea>
+      <label class="drop small" id="jobDrop">
+        <input type="file" name="job_file" accept=".pdf,.docx,.txt,.md">
+        <span class="name">or drop a file</span>
+      </label>
+    </section>
+    <button id="go">Analyse match</button>
+    <p class="note">Files are sent to the server for analysis and are not saved.</p>
+  </form>
+  <p id="status" role="status"></p>
+  <section id="result" hidden>
+    <div class="summary panel">
+      <div class="ring" id="ring"><b id="score">0</b></div>
+      <div>
+        <h2 id="verdict"></h2>
+        <p id="counts"></p>
+        <button type="button" id="copy" class="ghost">Copy missing requirements</button>
+      </div>
+    </div>
+    <nav id="tabs">
+      <button data-level="all" class="on">All</button>
+      <button data-level="missing">Missing</button>
+      <button data-level="partial">Partial</button>
+      <button data-level="covered">Covered</button>
+    </nav>
+    <div id="rows"></div>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
