@@ -7,8 +7,8 @@ import numpy as np
 from docx import Document
 from pypdf import PdfReader
 
-MODEL = "sentence-transformers/all-MiniLM-L6-v2"
-STRONG, PARTIAL = 0.55, 0.40  # starting guesses, tune on real examples
+MODEL = "BAAI/bge-small-en-v1.5"
+STRONG, PARTIAL = 0.72, 0.60  # bge scores run high; starting guesses, tune on real examples
 MAX_LINES = 200
 
 

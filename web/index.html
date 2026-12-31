@@ -28,6 +28,7 @@
         <span class="name">or drop a file</span>
       </label>
     </section>
+    <label id="aiBox" class="note" hidden><input type="checkbox" name="ai" value="true"> Add a written AI review (sends your text to a model provider through Hugging Face)</label>
     <button id="go">Analyse match</button>
     <p class="note">Files are sent to the server for analysis and are not saved.</p>
   </form>
@@ -41,6 +42,7 @@
         <button type="button" id="copy" class="ghost">Copy missing requirements</button>
       </div>
     </div>
+    <div id="review" class="panel" hidden></div>
     <nav id="tabs">
       <button data-level="all" class="on">All</button>
       <button data-level="missing">Missing</button>

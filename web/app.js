@@ -1,6 +1,8 @@
 const $ = (id) => document.getElementById(id);
 let rows = [];
 
+fetch("/api/health").then((r) => r.json()).then((d) => ($("aiBox").hidden = !d.ai)).catch(() => {});
+
 for (const drop of document.querySelectorAll(".drop")) {
   const input = drop.querySelector("input"), name = drop.querySelector(".name"), hint = name.textContent;
   const show = () => {
@@ -56,6 +58,8 @@ $("form").addEventListener("submit", async (e) => {
     $("ring").style.setProperty("--p", data.score);
     $("verdict").textContent = data.score >= 70 ? "Strong match" : data.score >= 45 ? "Partial match" : "Big gaps";
     $("counts").textContent = `${n("covered")} covered, ${n("partial")} partial, ${n("missing")} missing`;
+    $("review").textContent = data.review ?? "";
+    $("review").hidden = !data.review;
     $("result").hidden = false;
     $("status").textContent = "";
     draw("all");

@@ -25,4 +25,14 @@ assert client.post("/api/match", files={"resume": ("cv.exe", b"x")}, data=job).s
 assert client.post("/api/match", files={"resume": ("cv.pdf", b"broken")}, data=job).status_code == 422
 assert client.post("/api/match", files={"resume": ("cv.txt", b"a" * 6_000_000)}, data=job).status_code == 422
 assert client.get("/").status_code == 200
+
+import json, os, urllib.request
+import reviewer
+os.environ["HF_TOKEN"] = "test"
+urllib.request.urlopen = lambda req, timeout: io.BytesIO(json.dumps({"choices": [{"message": {"content": "VERDICT ok"}}]}).encode())
+r = client.post("/api/match", files={"resume": ("cv.docx", buf.getvalue())}, data={**job, "ai": "true"})
+assert r.json()["review"] == "VERDICT ok", r.text
+reviewer.DAILY_LIMIT = 1
+r = client.post("/api/match", files={"resume": ("cv.docx", buf.getvalue())}, data={**job, "ai": "true"})
+assert "limit" in r.json()["review"] and r.json()["score"] == 50
 print("tests passed")

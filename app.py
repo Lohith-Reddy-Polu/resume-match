@@ -5,6 +5,7 @@ from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.staticfiles import StaticFiles
 
 import pipeline
+import reviewer
 
 MAX_BYTES = 5 * 1024 * 1024
 app = FastAPI(title="Resume match")
@@ -21,16 +22,23 @@ def text_from(upload: UploadFile | None, pasted: str) -> str:
 
 @app.get("/api/health")
 def health():
-    return {"ok": True}
+    return {"ok": True, "ai": reviewer.enabled()}
 
 
 @app.post("/api/match")
 def match(resume: UploadFile | None = File(None), job_file: UploadFile | None = File(None),
-          job_text: str = Form("")):
+          job_text: str = Form(""), ai: bool = Form(False)):
     try:
-        return pipeline.match(text_from(resume, ""), text_from(job_file, job_text))
+        cv, job = text_from(resume, ""), text_from(job_file, job_text)
+        result = pipeline.match(cv, job)
     except ValueError as exc:
         raise HTTPException(422, str(exc))
+    if ai:
+        try:
+            result["review"] = reviewer.review(cv, job)
+        except ValueError as exc:  # keep the match result even if the review fails
+            result["review"] = str(exc)
+    return result
 
 
 app.mount("/", StaticFiles(directory=Path(__file__).parent / "web", html=True), name="web")
